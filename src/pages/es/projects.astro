@@ -1,0 +1,16 @@
+---
+import MainLayout from '@layouts/MainLayout.astro'
+import '../../styles/global.css'
+import ProjectsPage from '@/page-sections/projects/ProjectsPage.astro'
+import { __ } from '@config/i18n'
+
+const lang = 'es'
+---
+
+<MainLayout
+    lang={lang}
+    title={__('projects.page.meta-title', { lng: lang })}
+    description={__('projects.page.meta-description', { lng: lang })}
+>
+    <ProjectsPage lang={lang} />
+</MainLayout>

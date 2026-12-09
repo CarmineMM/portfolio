@@ -7,6 +7,11 @@ const props = defineProps({
         type: String,
         default: 'en',
     },
+    // Path of the current page without the language prefix, e.g. '/' or '/projects/'
+    path: {
+        type: String,
+        default: '/',
+    },
 })
 
 const languageCollection = {
@@ -17,7 +22,7 @@ const languageCollection = {
 const langSelected = ref(props.lang)
 
 const getTargetUrl = (targetLang) => {
-    return targetLang === defaultLanguage ? '/' : `/${targetLang}/`
+    return targetLang === defaultLanguage ? props.path : `/${targetLang}${props.path}`
 }
 
 onMounted(() => {
@@ -27,7 +32,7 @@ onMounted(() => {
 
     // i18next handles localStorage (key: 'i18nextLng') and navigator detection automatically
     // We just need to check if the detected language matches the current URL language
-    
+
     // Ensure detectedLang is supported (it should be due to supportedLngs config, but safety check)
     if (detectedLang && languages[detectedLang] && detectedLang !== currentLang) {
         window.location.replace(getTargetUrl(detectedLang))
@@ -36,10 +41,10 @@ onMounted(() => {
 
 watch(langSelected, async (newLang) => {
     if (newLang === props.lang) return
-    
+
     // Update i18next state which updates localStorage ('i18nextLng')
     await i18next.changeLanguage(newLang)
-    
+
     window.location.href = getTargetUrl(newLang)
 })
 </script>

@@ -4,6 +4,7 @@ import ProjectCard from '@components/card/ProjectCard.astro'
 import ProjectImplementer from '@/implementers/ProjectImplementer'
 import { __ } from '@config/i18n'
 import SectionHeading from '@components/ui/SectionHeading.astro'
+import { getRelativeLocaleUrl } from 'astro:i18n'
 
 interface Props extends PageSections {
     classList?: string
@@ -12,7 +13,8 @@ interface Props extends PageSections {
 
 const { lang, classList = '', id } = Astro.props as Props
 const projectImplementer = new ProjectImplementer(lang)
-const projects = await projectImplementer.getAllProjects()
+const projects = await projectImplementer.getHomeProjects()
+const projectsPageUrl = getRelativeLocaleUrl(lang, 'projects')
 ---
 
 <section id={id} class={classList} aria-labelledby='projects-heading'>
@@ -24,4 +26,23 @@ const projects = await projectImplementer.getAllProjects()
     <div class='flex flex-col gap-6'>
         {projects.map((project) => <ProjectCard lang={lang} project={project} />)}
     </div>
+
+    <a
+        href={projectsPageUrl}
+        class='group border-base-content/10 hover:border-primary/50 from-primary/10 to-secondary/5 mt-6 flex flex-col gap-5 rounded-2xl border bg-gradient-to-br p-6 transition-colors sm:flex-row sm:items-center sm:justify-between sm:p-8'
+    >
+        <div>
+            <p class='eyebrow mb-2'>{__('projects.home-cta.eyebrow', { lng: lang })}</p>
+            <p class='font-display text-base-content! mb-2 text-2xl font-semibold tracking-tight'>
+                {__('projects.home-cta.title', { lng: lang })}
+            </p>
+            <p class='mb-0 max-w-lg text-sm'>{__('projects.home-cta.text', { lng: lang })}</p>
+        </div>
+        <span class='btn btn-primary shrink-0 rounded-full px-6'>
+            {__('projects.home-cta.button', { lng: lang })}
+            <i
+                data-feather='arrow-right'
+                class='w-4 transition-transform group-hover:translate-x-0.5'></i>
+        </span>
+    </a>
 </section>

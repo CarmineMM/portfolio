@@ -39,7 +39,8 @@
             "projects": "Projects",
             "education": "Education",
             "favorite-tools": "Favorite Tools",
-            "contact": "Contact"
+            "contact": "Contact",
+            "all-projects": "All projects"
         }
     },
     "sections": {
@@ -63,7 +64,53 @@
         }
     },
     "projects": {
-        "visit": "Visit project"
+        "visit": "Visit project",
+        "home-cta": {
+            "eyebrow": "Case studies",
+            "title": "See all my projects in detail",
+            "text": "Cordelia, Rebrote, Rigels and the client work above, with screenshots, stack and how each one was built.",
+            "button": "Explore projects"
+        },
+        "page": {
+            "meta-title": "Projects - Carmine Maggio",
+            "meta-description": "Case studies by Carmine Maggio: Cordelia, Rebrote, Rigels and client projects, with screenshots, tech stack and how each one was built.",
+            "back": "Back to home",
+            "eyebrow": "Portfolio · Case studies",
+            "title": "Projects",
+            "lead": "Products I build on my own and work I shipped for employers and clients. Each one explains what it does, how it was built and the stack behind it.",
+            "tabs-label": "Project groups",
+            "tabs": {
+                "own": "Own products",
+                "client": "Client work"
+            },
+            "groups": {
+                "own": "Products I design, build and run end to end, most of them with an Agentic Engineering workflow.",
+                "client": "Projects built for the companies and clients I have worked with."
+            },
+            "index-label": "Projects in this tab",
+            "context": "Context",
+            "period": "Period",
+            "status": "Status",
+            "overview": "What it does",
+            "features": "Key features",
+            "build": "How it was built",
+            "stack": "Stack",
+            "highlights": "In numbers",
+            "private": "Private repository · demo on request",
+            "gallery": {
+                "label": "Screenshots of {{name}}",
+                "previous": "Previous screenshot",
+                "next": "Next screenshot",
+                "open": "Open screenshot in full size",
+                "close": "Close",
+                "show": "Show screenshot {{index}}"
+            },
+            "cta": {
+                "title": "Want to see one of these live?",
+                "text": "Some of these projects are private. I'm happy to walk you through them on a call.",
+                "button": "Get in touch"
+            }
+        }
     },
     "socials": {
         "label": "Social links",

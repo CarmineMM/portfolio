@@ -39,7 +39,8 @@
             "projects": "Proyectos",
             "education": "Educación",
             "favorite-tools": "Herramientas Favoritas",
-            "contact": "Contacto"
+            "contact": "Contacto",
+            "all-projects": "Todos los proyectos"
         }
     },
     "sections": {
@@ -63,7 +64,53 @@
         }
     },
     "projects": {
-        "visit": "Visitar proyecto"
+        "visit": "Visitar proyecto",
+        "home-cta": {
+            "eyebrow": "Casos de estudio",
+            "title": "Mira todos mis proyectos en detalle",
+            "text": "Cordelia, Rebrote, Rigels y los trabajos para clientes de arriba, con capturas, stack y cómo se construyó cada uno.",
+            "button": "Explorar proyectos"
+        },
+        "page": {
+            "meta-title": "Proyectos - Carmine Maggio",
+            "meta-description": "Casos de estudio de Carmine Maggio: Cordelia, Rebrote, Rigels y proyectos para clientes, con capturas, tecnologías y cómo se construyó cada uno.",
+            "back": "Volver al inicio",
+            "eyebrow": "Portafolio · Casos de estudio",
+            "title": "Proyectos",
+            "lead": "Productos que construyo por mi cuenta y trabajos que entregué para empresas y clientes. Cada uno explica qué hace, cómo se construyó y con qué tecnologías.",
+            "tabs-label": "Grupos de proyectos",
+            "tabs": {
+                "own": "Productos propios",
+                "client": "Trabajo para clientes"
+            },
+            "groups": {
+                "own": "Productos que diseño, construyo y opero de punta a punta, la mayoría con un flujo de Agentic Engineering.",
+                "client": "Proyectos construidos para las empresas y clientes con los que he trabajado."
+            },
+            "index-label": "Proyectos de esta pestaña",
+            "context": "Contexto",
+            "period": "Periodo",
+            "status": "Estado",
+            "overview": "Qué hace",
+            "features": "Funcionalidades clave",
+            "build": "Cómo se construyó",
+            "stack": "Tecnologías",
+            "highlights": "En números",
+            "private": "Repositorio privado · demo bajo petición",
+            "gallery": {
+                "label": "Capturas de {{name}}",
+                "previous": "Captura anterior",
+                "next": "Captura siguiente",
+                "open": "Abrir la captura a tamaño completo",
+                "close": "Cerrar",
+                "show": "Ver la captura {{index}}"
+            },
+            "cta": {
+                "title": "¿Quieres ver alguno en vivo?",
+                "text": "Algunos de estos proyectos son privados. Con gusto te los enseño en una llamada.",
+                "button": "Escríbeme"
+            }
+        }
     },
     "socials": {
         "label": "Redes sociales",

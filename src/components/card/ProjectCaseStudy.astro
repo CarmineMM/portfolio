@@ -1,0 +1,264 @@
+---
+import type Project from '@/entities/Project'
+import type PageSections from '@/interfaces/PageSections'
+import { __ } from '@config/i18n'
+import ProjectGallery from './ProjectGallery.vue'
+
+interface Props extends PageSections {
+    project: Project
+    index: number
+}
+
+const { project, index, lang } = Astro.props as Props
+const { details } = project
+const headingId = `${project.slug}-heading`
+const number = String(index).padStart(2, '0')
+const t = (key: string, options: Record<string, unknown> = {}) =>
+    __(`projects.page.${key}`, { lng: lang, ...options })
+
+const galleryLabels = {
+    region: t('gallery.label', { name: project.name }),
+    previous: t('gallery.previous'),
+    next: t('gallery.next'),
+    open: t('gallery.open'),
+    close: t('gallery.close'),
+    show: t('gallery.show', { index: '{{index}}' }),
+}
+
+const meta = [
+    { label: t('context'), value: details.context },
+    { label: t('period'), value: details.period },
+    { label: t('status'), value: details.status },
+].filter((item) => item.value)
+---
+
+<article id={project.slug} class='case-study' aria-labelledby={headingId}>
+    <header class='grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end'>
+        <div>
+            <p class='eyebrow mb-3'>{number} · {details.context}</p>
+            <h2
+                id={headingId}
+                class='font-display text-base-content text-4xl font-semibold tracking-tight sm:text-5xl'
+            >
+                {project.name}
+            </h2>
+            <p class='text-base-content/70 mt-4 mb-0 max-w-2xl text-lg leading-relaxed'>
+                {details.tagline}
+            </p>
+        </div>
+
+        <div class='flex flex-wrap items-center gap-3'>
+            {
+                project.url ? (
+                    <a
+                        href={project.url}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        class='btn btn-primary btn-sm rounded-full px-5'
+                    >
+                        {__('projects.visit', { lng: lang })}
+                        <i data-feather='arrow-up-right' class='w-4' />
+                    </a>
+                ) : (
+                    <span class='border-base-content/15 text-base-content/60 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px]'>
+                        <i data-feather='lock' class='w-3.5' />
+                        {t('private')}
+                    </span>
+                )
+            }
+        </div>
+    </header>
+
+    <div class='mt-10'>
+        <ProjectGallery
+            client:visible
+            images={project.images}
+            captions={details.captions}
+            projectName={project.name}
+            labels={galleryLabels}
+        />
+    </div>
+
+    {
+        details.highlights.length > 0 && (
+            <dl class='case-study-highlights' aria-label={t('highlights')}>
+                {details.highlights.map((highlight) => (
+                    <div>
+                        <dt class='text-base-content/55 order-2 font-mono text-[11px] tracking-wider uppercase'>
+                            {highlight.label}
+                        </dt>
+                        <dd class='font-display text-primary order-1 text-3xl font-semibold tracking-tight'>
+                            {highlight.value}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        )
+    }
+
+    <div class='mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17rem]'>
+        <div class='space-y-10'>
+            <section aria-labelledby={`${project.slug}-overview`}>
+                <h3 id={`${project.slug}-overview`} class='case-study-subheading'>
+                    {t('overview')}
+                </h3>
+                {details.overview.map((paragraph) => <p set:html={paragraph} />)}
+            </section>
+
+            <section aria-labelledby={`${project.slug}-features`}>
+                <h3 id={`${project.slug}-features`} class='case-study-subheading'>
+                    {t('features')}
+                </h3>
+                <ul class='case-study-list'>
+                    {
+                        details.features.map((feature) => (
+                            <li>
+                                <i data-feather='check' class='text-primary w-4 shrink-0' />
+                                <span set:html={feature} />
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+
+            <section aria-labelledby={`${project.slug}-build`}>
+                <h3 id={`${project.slug}-build`} class='case-study-subheading'>
+                    {t('build')}
+                </h3>
+                <ol class='case-study-steps'>
+                    {details.build.map((step) => <li set:html={step} />)}
+                </ol>
+            </section>
+        </div>
+
+        <aside class='space-y-8 lg:sticky lg:top-24 lg:self-start'>
+            {
+                meta.length > 0 && (
+                    <dl class='space-y-4'>
+                        {meta.map((item) => (
+                            <div>
+                                <dt class='text-base-content/50 font-mono text-[11px] tracking-wider uppercase'>
+                                    {item.label}
+                                </dt>
+                                <dd class='text-base-content mt-1 text-sm'>{item.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                )
+            }
+
+            <div>
+                <h3
+                    class='text-base-content/50 mb-3 font-mono text-[11px] tracking-wider uppercase'
+                >
+                    {t('stack')}
+                </h3>
+                <ul class='flex flex-wrap gap-2' aria-label={t('stack')}>
+                    {
+                        project.technologies.map((technology) => (
+                            <li>
+                                <a
+                                    href={technology.webUrl}
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                    title={technology.name}
+                                    class='tech-pill'
+                                >
+                                    {technology.name}
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+        </aside>
+    </div>
+</article>
+
+<style>
+    .case-study {
+        scroll-margin-top: 6rem;
+        padding-block: 4rem;
+        border-top: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+    }
+
+    .case-study:first-of-type {
+        border-top: 0;
+        padding-top: 2.5rem;
+    }
+
+    .case-study-highlights {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+        gap: 1px;
+        margin-top: 1.5rem;
+        overflow: hidden;
+        border-radius: 1.25rem;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+        background: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+    }
+
+    .case-study-highlights > div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.1rem 1.25rem;
+        background: var(--color-base-100);
+    }
+
+    .case-study-subheading {
+        margin-bottom: 1rem;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--color-base-content);
+    }
+
+    .case-study-list {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .case-study-list li {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        line-height: 1.6;
+        color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+    }
+
+    .case-study-list li :global(svg) {
+        margin-top: 0.3rem;
+    }
+
+    .case-study-steps {
+        counter-reset: step;
+        display: grid;
+        gap: 0.9rem;
+    }
+
+    .case-study-steps li {
+        counter-increment: step;
+        position: relative;
+        padding-left: 2.75rem;
+        line-height: 1.6;
+        color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+    }
+
+    .case-study-steps li::before {
+        content: counter(step, decimal-leading-zero);
+        position: absolute;
+        left: 0;
+        top: 0.15rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--color-primary);
+    }
+
+    .case-study-list :global(b),
+    .case-study-steps :global(b) {
+        color: var(--color-base-content);
+        font-weight: 600;
+    }
+</style>

@@ -1,0 +1,190 @@
+---
+import type PageSections from '@/interfaces/PageSections'
+import type { ProjectGroup } from '@/contracts/datasources/ProjectContract'
+import ProjectImplementer from '@/implementers/ProjectImplementer'
+import ProjectCaseStudy from '@components/card/ProjectCaseStudy.astro'
+import ThemeController from '@components/form/ThemeController.vue'
+import LanguageSelection from '@components/navigation/LanguageSelection.vue'
+import Socials from '@components/navigation/Socials.astro'
+import { __ } from '@config/i18n'
+import { getRelativeLocaleUrl } from 'astro:i18n'
+
+const { lang } = Astro.props as PageSections
+
+const t = (key: string) => __(`projects.page.${key}`, { lng: lang })
+const homeUrl = getRelativeLocaleUrl(lang, '/')
+const contactHref = 'mailto:carminemaggiom@gmail.com'
+
+const implementer = new ProjectImplementer(lang)
+const groups: {
+    key: ProjectGroup
+    projects: Awaited<ReturnType<typeof implementer.getAllProjects>>
+}[] = [
+    { key: 'own', projects: await implementer.getProjectsByGroup('own') },
+    { key: 'client', projects: await implementer.getProjectsByGroup('client') },
+]
+---
+
+<header class='border-base-content/10 bg-base-100/75 sticky top-0 z-40 border-b backdrop-blur-lg'>
+    <div class='container flex h-16 items-center justify-between gap-4'>
+        <a
+            href={homeUrl}
+            class='group text-base-content/70 hover:text-primary flex items-center gap-3 transition-colors'
+        >
+            <i
+                data-feather='arrow-left'
+                class='w-4 transition-transform group-hover:-translate-x-0.5'></i>
+            <span
+                class='font-display text-base-content text-base font-semibold whitespace-nowrap sm:text-lg'
+            >
+                Carmine Maggio
+            </span>
+            <span class='sr-only'>· {t('back')}</span>
+        </a>
+        <div class='flex items-center gap-3'>
+            <ThemeController client:load />
+            <LanguageSelection lang={lang} path='/projects/' client:idle />
+        </div>
+    </div>
+</header>
+
+<main id='main-content' class='container pb-24' aria-labelledby='projects-page-heading'>
+    <section class='max-w-3xl pt-16 pb-10 lg:pt-24'>
+        <p class='eyebrow mb-5'>{t('eyebrow')}</p>
+        <h1 id='projects-page-heading' class='h1'>{t('title')}</h1>
+        <p class='mt-6 max-w-2xl text-lg'>{t('lead')}</p>
+    </section>
+
+    <div class='tabs tabs-box projects-tabs' role='tablist' aria-label={t('tabs-label')}>
+        {
+            groups.map((group, groupIndex) => (
+                <>
+                    <input
+                        type='radio'
+                        name='project-groups'
+                        class='tab'
+                        role='tab'
+                        id={`tab-${group.key}`}
+                        data-group={group.key}
+                        aria-label={`${t(`tabs.${group.key}`)} (${group.projects.length})`}
+                        checked={groupIndex === 0}
+                    />
+                    <div class='tab-content' id={group.key}>
+                        <div class='flex flex-col gap-6 pt-10 sm:flex-row sm:items-end sm:justify-between'>
+                            <p class='mb-0 max-w-xl'>{t(`groups.${group.key}`)}</p>
+                            <nav aria-label={t('index-label')}>
+                                <ul class='flex flex-wrap gap-2'>
+                                    {group.projects.map((project, index) => (
+                                        <li>
+                                            <a
+                                                href={`#${project.slug}`}
+                                                class='border-base-content/10 text-base-content/70 hover:border-primary/50 hover:text-primary inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] transition-colors'
+                                            >
+                                                <span class='text-primary'>
+                                                    {String(index + 1).padStart(2, '0')}
+                                                </span>
+                                                {project.name.split(' — ')[0]}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </nav>
+                        </div>
+
+                        {group.projects.map((project, index) => (
+                            <ProjectCaseStudy lang={lang} project={project} index={index + 1} />
+                        ))}
+                    </div>
+                </>
+            ))
+        }
+    </div>
+
+    <section
+        class='border-base-content/10 from-primary/10 to-secondary/5 relative mt-8 overflow-hidden rounded-3xl border bg-gradient-to-br p-8 sm:p-12'
+        aria-labelledby='projects-cta-heading'
+    >
+        <h2
+            id='projects-cta-heading'
+            class='font-display text-base-content text-3xl leading-tight font-semibold tracking-tight sm:text-4xl'
+        >
+            {t('cta.title')}
+        </h2>
+        <p class='mt-4 max-w-lg'>{t('cta.text')}</p>
+        <div class='mt-8 flex flex-wrap items-center gap-4'>
+            <a href={contactHref} class='btn btn-primary btn-lg rounded-full px-8'>
+                <i data-feather='send' class='w-4'></i>
+                {t('cta.button')}
+            </a>
+            <Socials lang={lang} />
+        </div>
+    </section>
+
+    <footer class='text-base-content/40 pt-16 font-mono text-xs'>
+        {__('footer', { lng: lang })}
+    </footer>
+</main>
+
+<style>
+    .projects-tabs {
+        background: transparent;
+        padding: 0;
+        gap: 0.5rem;
+    }
+
+    .projects-tabs > .tab {
+        border-radius: 999px;
+        border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding-inline: 1.1rem;
+    }
+
+    .projects-tabs > .tab:checked {
+        border-color: var(--color-primary);
+        background: color-mix(in oklab, var(--color-primary) 14%, transparent);
+        color: var(--color-primary);
+    }
+
+    .projects-tabs > .tab-content {
+        border: 0;
+        padding: 0;
+    }
+</style>
+
+<script>
+    /**
+     * Opens the tab that holds the project (or group) named in the URL hash, so links such as
+     * /projects/#posmit or /projects/#client land on the right tab, and keeps the hash in sync
+     * when a tab is chosen.
+     */
+    function openTabFromHash() {
+        const id = decodeURIComponent(window.location.hash.slice(1))
+        if (!id) return
+
+        const target = document.getElementById(id)
+        const panel = target?.closest('.tab-content') ?? null
+        const radio = panel?.previousElementSibling as HTMLInputElement | null
+
+        if (radio && radio.type === 'radio' && !radio.checked) {
+            radio.checked = true
+        }
+
+        if (target && target !== panel) {
+            requestAnimationFrame(() => target.scrollIntoView())
+        }
+    }
+
+    document.querySelectorAll<HTMLInputElement>('input[name="project-groups"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+            if (radio.checked && radio.dataset.group) {
+                history.replaceState(null, '', `#${radio.dataset.group}`)
+            }
+        })
+    })
+
+    window.addEventListener('hashchange', openTabFromHash)
+    openTabFromHash()
+</script>
